@@ -2,7 +2,8 @@
 """Pemeriksa katalog registry ekstensi Nyawit (schema v1).
 
 Struktur repo minimal: satu katalog per aplikasi di
-apps/<app>/index.json, standar di standards/. Pemeriksa memastikan
+apps/<app>/ berisi index.json, standard.md, dan README.md; standar
+inti bersama core-standard.md di akar. Pemeriksa memastikan
 sekat dan standar per versi konsisten, entri multi-aplikasi identik
 antar katalog, latest-stable benar, URL download HTTPS, checksum
 berbentuk SHA-256, dan README lokal yang dirujuk ada. Tanda tangan
@@ -32,11 +33,19 @@ def semver_key(v):
 
 catalogs = sorted(glob.glob(os.path.join(ROOT, "apps", "*", "index.json")))
 check(bool(catalogs), "tidak ada katalog apps/*/index.json")
+check(os.path.isfile(os.path.join(ROOT, "core-standard.md")),
+      "core-standard.md di akar tidak ada")
+check(not os.path.isdir(os.path.join(ROOT, "standards")),
+      "folder standards/ terpisah tidak boleh ada; standar tinggal "
+      "di apps/<app>/standard.md")
 
 by_id = {}
 total_versions = 0
 for path in catalogs:
     app = os.path.basename(os.path.dirname(path))
+    for name in ("standard.md", "README.md"):
+        check(os.path.isfile(os.path.join(os.path.dirname(path), name)),
+              f"{app}: {name} tidak ada di folder aplikasi")
     data = json.load(open(path))
     check(data["schema-version"] == 1, f"{app}: schema-version bukan 1")
     check(data["app"] == app, f"{app}: field app salah")

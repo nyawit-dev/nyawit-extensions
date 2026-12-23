@@ -1,7 +1,7 @@
 # Standar Inti Bersama (ringkasan contoh)
 
 Berlaku untuk semua aplikasi Nyawit. Dokumen normatifnya
-`nyawit-api.md` §15–§21 di folder ini; ringkasan ini tidak menggantikannya.
+`apps/nyawit-api/standard.md` §15–§21; ringkasan ini tidak menggantikannya.
 
 - Ekstensi berkode adalah WASM di sandbox; ekstensi data (tema, ikon,
   snippet) tanpa kode. Bukan native library, bukan proses bebas.
@@ -24,6 +24,6 @@ Berlaku untuk semua aplikasi Nyawit. Dokumen normatifnya
   memuat gambar/pelacak luar saat menampilkan dokumentasi.
 - Siklus hidup sama di semua aplikasi: Add Store, pilih versi,
   install, aktif/nonaktif, pin, update, rollback, uninstall, offline,
-  mode aman — lihat `../README.md` dan standar §21.
+  mode aman — lihat `README.md` dan standar §21.
 - Statistik katalog hanya agregat jumlah pasang; tidak ada data
   pribadi, isi collection, atau telemetri tanpa izin eksplisit.

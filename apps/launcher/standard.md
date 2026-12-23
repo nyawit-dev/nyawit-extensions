@@ -3,7 +3,7 @@
 Aplikasi tujuan: `launcher`. Ini draf contoh untuk menunjukkan bentuk
 standar per aplikasi di katalog; **belum standar resmi launcher** dan
 belum mengikat pembuat ekstensi launcher mana pun. Di atas standar inti
-bersama (`core.md`), draf ini mengusulkan:
+bersama (`../../core-standard.md`), draf ini mengusulkan:
 
 - Kategori: `theme` (gaya launcher), `icons` (ikon aplikasi/folder),
   `widget` (pohon komponen deklaratif digambar launcher),

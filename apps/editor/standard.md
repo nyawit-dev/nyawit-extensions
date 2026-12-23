@@ -3,7 +3,7 @@
 Aplikasi tujuan: `editor`. Ini draf contoh untuk menunjukkan bentuk
 standar per aplikasi di katalog; **belum standar resmi editor** dan
 belum mengikat pembuat ekstensi editor mana pun. Di atas standar inti
-bersama (`core.md`), draf ini mengusulkan:
+bersama (`../../core-standard.md`), draf ini mengusulkan:
 
 - Kategori: `theme` (token UI + sintaks), `icons`, `snippets`,
   `language` (definisi bahasa: highlight, folding, indent),

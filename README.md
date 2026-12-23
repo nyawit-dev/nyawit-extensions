@@ -15,23 +15,26 @@ instalasi sungguhan.
 apps/
   nyawit-api/
     index.json    # katalog Nyawit API (satu-satunya)
+    standard.md   # standar resmi Nyawit API 0.1
     README.md     # penjelasan sekat ini
   editor/
     index.json    # katalog editor
+    standard.md   # draf standar editor
     README.md
   launcher/
     index.json    # katalog launcher
+    standard.md   # draf standar launcher
     README.md
-standards/
-  core.md         # standar inti bersama semua aplikasi
-  nyawit-api.md   # standar resmi Nyawit API 0.1
-  editor.md       # draf standar editor
-  launcher.md     # draf standar launcher
+core-standard.md  # standar inti bersama semua aplikasi
 README.md         # berkas ini
 CONTRIBUTING.md   # cara mendaftarkan ekstensi
 validate.py       # pemeriksa katalog: python3 validate.py
 .github/workflows/validate.yml   # CI menjalankan validate.py
 ```
+
+Satu aplikasi = satu folder: katalog, standar, dan penjelasan
+aplikasi itu tinggal bersama di `apps/<app>/`, tidak ada folder
+standar terpisah.
 
 Tidak ada index akar, cermin TOML, folder paket, atau folder aset:
 satu aplikasi = satu `apps/<app>/index.json`. Aplikasi hanya mengunduh
@@ -42,12 +45,12 @@ repo registry dan ekstensi lain tidak ikut tertarik.
 
 | Aplikasi | Katalog | Standar | Status |
 | --- | --- | --- | --- |
-| `nyawit-api` | `apps/nyawit-api/index.json` | `nyawit-api` 0.1 | Resmi: `standards/nyawit-api.md` |
-| `editor` | `apps/editor/index.json` | `nyawit-editor` 0.1 | Draf: `standards/editor.md` |
-| `launcher` | `apps/launcher/index.json` | `nyawit-launcher` 0.1 | Draf: `standards/launcher.md` |
+| `nyawit-api` | `apps/nyawit-api/index.json` | `nyawit-api` 0.1 | Resmi: `apps/nyawit-api/standard.md` |
+| `editor` | `apps/editor/index.json` | `nyawit-editor` 0.1 | Draf: `apps/editor/standard.md` |
+| `launcher` | `apps/launcher/index.json` | `nyawit-launcher` 0.1 | Draf: `apps/launcher/standard.md` |
 
 Standar dibuat per aplikasi di atas inti bersama
-(`standards/core.md`): manifest, izin, sandbox WASM, secret tidak
+(`core-standard.md`): manifest, izin, sandbox WASM, secret tidak
 keluar, checksum/tanda tangan, dan siklus hidup sama untuk semua;
 kategori, hook, dan izin khas beda per aplikasi. Perubahan standar
 yang mematahkan ekstensi terbit wajib versi standar baru; versi lama

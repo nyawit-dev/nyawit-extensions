@@ -3,7 +3,7 @@
 Status: standar resmi v0.1, branch `feature-experimental`. Dokumen ini
 pedoman wajib pengembang ekstensi Nyawit API. Kata **wajib**, **dilarang**,
 dan **sebaiknya** dipakai dalam arti normatif. Rencana pengembangan ada di
-[README registry](../README.md); bila keduanya berbeda,
+[README registry](../../README.md); bila keduanya berbeda,
 dokumen ini yang berlaku untuk pembuat ekstensi.
 
 ## 1. Prinsip
