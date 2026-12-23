@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Pemeriksa katalog registry ekstensi Nyawit (schema v1).
 
-Struktur repo minimal: satu katalog per aplikasi di
-apps/<app>/ berisi index.json, standard.md, dan README.md; standar
-inti bersama core-standard.md di akar. Pemeriksa memastikan
-sekat dan standar per versi konsisten, entri multi-aplikasi identik
-antar katalog, latest-stable benar, URL download HTTPS, checksum
-berbentuk SHA-256, dan README lokal yang dirujuk ada. Tanda tangan
-placeholder adalah peringatan, bukan kelulusan: katalog contoh ini
-bukan store live.
+Struktur repo minimal: untuk sekarang hanya satu aplikasi,
+apps/nyawit-api/ berisi index.json, standard.md, dan README.md;
+standar inti bersama core-standard.md di akar. Pemeriksa memastikan
+tidak ada folder aplikasi lain, target-apps hanya nyawit-api,
+standar per versi konsisten, latest-stable benar, URL download
+HTTPS, checksum berbentuk SHA-256, dan README lokal yang dirujuk
+ada. Tanda tangan placeholder adalah peringatan, bukan kelulusan:
+katalog contoh ini bukan store live.
 """
 import glob
 import json
@@ -33,6 +33,12 @@ def semver_key(v):
 
 catalogs = sorted(glob.glob(os.path.join(ROOT, "apps", "*", "index.json")))
 check(bool(catalogs), "tidak ada katalog apps/*/index.json")
+app_dirs = sorted(os.path.basename(p) for p in
+                  glob.glob(os.path.join(ROOT, "apps", "*"))
+                  if os.path.isdir(p))
+check(app_dirs == ["nyawit-api"],
+      f"apps/ hanya boleh berisi nyawit-api untuk sekarang, "
+      f"ditemukan: {app_dirs}")
 check(os.path.isfile(os.path.join(ROOT, "core-standard.md")),
       "core-standard.md di akar tidak ada")
 check(not os.path.isdir(os.path.join(ROOT, "standards")),
@@ -56,8 +62,9 @@ for path in catalogs:
         tag0 = f"{app}/{ext['id']}"
         check(ext["id"] not in seen, f"{tag0}: id duplikat di katalog")
         seen.add(ext["id"])
-        check(app in ext["target-apps"],
-              f"{tag0}: target-apps tidak memuat {app}")
+        check(ext["target-apps"] == ["nyawit-api"],
+              f"{tag0}: target-apps harus hanya ['nyawit-api'] "
+              f"untuk sekarang, ditemukan: {ext['target-apps']}")
         if ext["id"] in by_id:
             check(by_id[ext["id"]] == ext,
                   f"{tag0}: entri multi-aplikasi tidak identik antar katalog")

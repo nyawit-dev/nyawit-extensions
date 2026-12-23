@@ -1,6 +1,7 @@
 # Standar Inti Bersama (ringkasan contoh)
 
-Berlaku untuk semua aplikasi Nyawit. Dokumen normatifnya
+Berlaku untuk semua aplikasi Nyawit; registry untuk sekarang hanya
+memuat Nyawit API. Dokumen normatifnya
 `apps/nyawit-api/standard.md` §15–§21; ringkasan ini tidak menggantikannya.
 
 - Ekstensi berkode adalah WASM di sandbox; ekstensi data (tema, ikon,

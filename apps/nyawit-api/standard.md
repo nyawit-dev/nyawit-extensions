@@ -428,7 +428,8 @@ Bagian ini mengikat sejak standar v0.1 lanjutan (keputusan Tuan
 
 - Ekstensi wajib menyatakan **aplikasi tujuan** di manifest
   (`target-apps`, mis. `["nyawit-api"]`). Registry disekat per aplikasi
-  (Nyawit API, editor, launcher, aplikasi Nyawit lain); aplikasi hanya
+  (untuk sekarang hanya Nyawit API; aplikasi Nyawit lain ditambah
+  sebagai sekat sendiri bila sudah waktunya); aplikasi hanya
   menampilkan/memasang ekstensi untuk dirinya, kecuali ekstensi
   menyatakan multi-aplikasi secara eksplisit.
 - Standar dibuat **per aplikasi**: standar inti bersama (manifest, izin,

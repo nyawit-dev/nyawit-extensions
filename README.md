@@ -1,7 +1,9 @@
 # Nyawit Extensions — Registry Ekstensi Nyawit
 
-Repo ini **registry** ekstensi Nyawit: katalog per aplikasi dan standar
-per aplikasi. Kode dan paket tiap ekstensi tetap di repo pembuatnya;
+Repo ini **registry** ekstensi Nyawit. Untuk sekarang hanya ada satu
+aplikasi: **Nyawit API** (`apps/nyawit-api/` berisi katalog dan
+standarnya). Aplikasi lain ditambah nanti sebagai folder sendiri bila
+sudah waktunya. Kode dan paket tiap ekstensi tetap di repo pembuatnya;
 repo ini tidak menyimpan paket, gambar, atau salinan katalog.
 
 Status: **contoh format, bukan store live.** URL `example.invalid`,
@@ -13,19 +15,11 @@ instalasi sungguhan.
 
 ```text
 apps/
-  nyawit-api/
-    index.json    # katalog Nyawit API (satu-satunya)
+  nyawit-api/     # satu-satunya aplikasi untuk sekarang
+    index.json    # katalog Nyawit API
     standard.md   # standar resmi Nyawit API 0.1
     README.md     # penjelasan sekat ini
-  editor/
-    index.json    # katalog editor
-    standard.md   # draf standar editor
-    README.md
-  launcher/
-    index.json    # katalog launcher
-    standard.md   # draf standar launcher
-    README.md
-core-standard.md  # standar inti bersama semua aplikasi
+core-standard.md  # standar inti bersama
 README.md         # berkas ini
 CONTRIBUTING.md   # cara mendaftarkan ekstensi
 validate.py       # pemeriksa katalog: python3 validate.py
@@ -46,8 +40,6 @@ repo registry dan ekstensi lain tidak ikut tertarik.
 | Aplikasi | Katalog | Standar | Status |
 | --- | --- | --- | --- |
 | `nyawit-api` | `apps/nyawit-api/index.json` | `nyawit-api` 0.1 | Resmi: `apps/nyawit-api/standard.md` |
-| `editor` | `apps/editor/index.json` | `nyawit-editor` 0.1 | Draf: `apps/editor/standard.md` |
-| `launcher` | `apps/launcher/index.json` | `nyawit-launcher` 0.1 | Draf: `apps/launcher/standard.md` |
 
 Standar dibuat per aplikasi di atas inti bersama
 (`core-standard.md`): manifest, izin, sandbox WASM, secret tidak
@@ -56,9 +48,10 @@ kategori, hook, dan izin khas beda per aplikasi. Perubahan standar
 yang mematahkan ekstensi terbit wajib versi standar baru; versi lama
 didukung minimal dua rilis aplikasi.
 
-Ekstensi menyatakan aplikasi tujuannya di `target-apps`. Ekstensi
-multi-aplikasi (contoh: `nyawit.hutan-icons`) muncul di katalog tiap
-aplikasi tujuannya dengan entri yang sama persis.
+Ekstensi menyatakan aplikasi tujuannya di `target-apps`; untuk
+sekarang isinya hanya `["nyawit-api"]`. Bila aplikasi lain ditambah
+nanti, ekstensi multi-aplikasi muncul di katalog tiap aplikasi
+tujuannya dengan entri yang sama persis.
 
 ## Katalog (schema v1)
 
@@ -80,9 +73,8 @@ memuat:
 
 Contoh yang sengaja ditunjukkan: versi beta
 (`nyawit.example-auth 0.3.0-beta.1`, tidak jadi default), versi yanked
-(`contoh.faker-indonesia 1.0.0`, tidak bisa dipasang baru), publisher
-belum terverifikasi (`contoh.*`), dan ekstensi multi-aplikasi
-(`nyawit.hutan-icons`).
+(`contoh.faker-indonesia 1.0.0`, tidak bisa dipasang baru), dan
+publisher belum terverifikasi (`contoh.*`).
 
 ## Add Store
 
@@ -131,8 +123,8 @@ ekstensi pihak ketiga sekaligus.
 python3 validate.py
 ```
 
-Memastikan tiap `apps/<app>/index.json` valid: sekat dan standar per
-versi konsisten, entri multi-aplikasi identik antar katalog,
+Memastikan hanya `apps/nyawit-api/` yang ada dan katalognya valid:
+`target-apps` hanya `nyawit-api`, standar per versi konsisten,
 `latest-stable` benar, URL download HTTPS, checksum berbentuk SHA-256,
 dan README yang dirujuk ada. Tanda tangan placeholder dilaporkan
 sebagai peringatan, bukan kelulusan.

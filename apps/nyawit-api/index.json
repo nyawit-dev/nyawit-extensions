@@ -302,11 +302,9 @@
       "name": "Hutan Icons",
       "kind": "icons",
       "target-apps": [
-        "nyawit-api",
-        "editor",
-        "launcher"
+        "nyawit-api"
       ],
-      "description": "Contoh ikon multi-aplikasi: satu id/versi/checksum, dinyatakan eksplisit untuk tiga aplikasi.",
+      "description": "Contoh ikon untuk Nyawit API: satu id/versi/checksum, dinyatakan eksplisit untuk Nyawit API.",
       "publisher": {
         "id": "nyawit",
         "name": "Nyawit Dev",
@@ -330,22 +328,10 @@
               "app": "nyawit-api",
               "standard": "nyawit-api",
               "standard-version": "0.1"
-            },
-            {
-              "app": "editor",
-              "standard": "nyawit-editor",
-              "standard-version": "0.1"
-            },
-            {
-              "app": "launcher",
-              "standard": "nyawit-launcher",
-              "standard-version": "0.1"
             }
           ],
           "min-app-versions": {
-            "nyawit-api": "0.8.0",
-            "editor": "0.1.0",
-            "launcher": "0.1.0"
+            "nyawit-api": "0.8.0"
           },
           "permissions": [],
           "changelog": "Ikon folder dan status baru.",
@@ -372,22 +358,10 @@
               "app": "nyawit-api",
               "standard": "nyawit-api",
               "standard-version": "0.1"
-            },
-            {
-              "app": "editor",
-              "standard": "nyawit-editor",
-              "standard-version": "0.1"
-            },
-            {
-              "app": "launcher",
-              "standard": "nyawit-launcher",
-              "standard-version": "0.1"
             }
           ],
           "min-app-versions": {
-            "nyawit-api": "0.8.0",
-            "editor": "0.1.0",
-            "launcher": "0.1.0"
+            "nyawit-api": "0.8.0"
           },
           "permissions": [],
           "changelog": "Rilis pertama.",
