@@ -1,0 +1,9 @@
+id = "dev.nyawit.theme-siang"
+name = "Siang"
+version = "0.1.0"
+api-version = "0.1.0"
+kind = "theme"
+description = "Tema terang bawaan Nyawit."
+author = "Nyawit Dev"
+license = "GPL-3.0-or-later"
+permissions = []

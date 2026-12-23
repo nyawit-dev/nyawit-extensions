@@ -1,9 +1,222 @@
 {
   "schema-version": 1,
-  "store-id": "contoh.nyawit-store",
+  "store-id": "nyawit.official-store",
   "app": "nyawit-api",
-  "generated-at": "2026-12-23T00:00:00Z",
+  "generated-at": "2026-12-24T00:00:00Z",
+  "extension-count": 5,
   "extensions": [
+    {
+      "id": "dev.nyawit.theme-hutan",
+      "name": "Hutan",
+      "kind": "theme",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Tema hijau hutan bawaan Nyawit.",
+      "publisher": {
+        "id": "nyawit",
+        "name": "Nyawit Dev",
+        "verified": true,
+        "official": true
+      },
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "apps/nyawit-api/extensions/dev.nyawit.theme-hutan/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.theme-hutan/preview.svg",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.1.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.1"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.8.0"
+          },
+          "permissions": [],
+          "changelog": "Paket nyata pertama di registry resmi.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.theme-hutan/dev.nyawit.theme-hutan-0.1.0.nyawit-ext",
+            "sha256": "4e81f886a6ce57a549b7caefa84672dd38538c4da967591aacc69d391a80831f",
+            "size": 782,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "oVsDltlbeDKbLogcaOnRJ26RnsV7rzQ8T2+huf9v/QECUonNrGb75XxedW855Ft/NmmHLCkw3N5Rb7XqOOCbCw==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev.nyawit.theme-siang",
+      "name": "Siang",
+      "kind": "theme",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Tema terang bawaan Nyawit.",
+      "publisher": {
+        "id": "nyawit",
+        "name": "Nyawit Dev",
+        "verified": true,
+        "official": true
+      },
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "apps/nyawit-api/extensions/dev.nyawit.theme-siang/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.theme-siang/preview.svg",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.1.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.1"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.8.0"
+          },
+          "permissions": [],
+          "changelog": "Paket nyata pertama di registry resmi.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.theme-siang/dev.nyawit.theme-siang-0.1.0.nyawit-ext",
+            "sha256": "fcec2859981cf69dfc8f9e371c10ebdb905e66e416958dfb47b6c56cb13fecf9",
+            "size": 775,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "jgknySpy+UKer5cMV7zWLY6E7jdWsGN2GxPBNmG8mDHNdQxz2/JEXxr1Xk/v27wg2qYURNC3y+fHRs2WkhwADA==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev.nyawit.icons-dasar",
+      "name": "Ikon Dasar",
+      "kind": "icons",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Paket ikon dasar bawaan Nyawit (path SVG 24x24).",
+      "publisher": {
+        "id": "nyawit",
+        "name": "Nyawit Dev",
+        "verified": true,
+        "official": true
+      },
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "apps/nyawit-api/extensions/dev.nyawit.icons-dasar/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.icons-dasar/preview.svg",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.1.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.1"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.8.0"
+          },
+          "permissions": [],
+          "changelog": "Paket nyata pertama di registry resmi.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.icons-dasar/dev.nyawit.icons-dasar-0.1.0.nyawit-ext",
+            "sha256": "f03348b30d8799bf2079475728f530106f766b793bb9fc6be7c420d0bf8c5de1",
+            "size": 950,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "8fw5dt95FMvf8yar9JYhXy0Ki+CXgfNe7UHaVD07CPLprs6wZDdo0WHXuWfutB+W1HYg8/GBha28OPXQa6zvCw==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev.nyawit.snippets-dasar",
+      "name": "Snippet Dasar",
+      "kind": "snippets",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Snippet request dan skrip bawaan Nyawit.",
+      "publisher": {
+        "id": "nyawit",
+        "name": "Nyawit Dev",
+        "verified": true,
+        "official": true
+      },
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "apps/nyawit-api/extensions/dev.nyawit.snippets-dasar/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.snippets-dasar/preview.svg",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.1.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.1"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.8.0"
+          },
+          "permissions": [],
+          "changelog": "Paket nyata pertama di registry resmi.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.snippets-dasar/dev.nyawit.snippets-dasar-0.1.0.nyawit-ext",
+            "sha256": "25af392f92ed3b7b09451b6db5b3362f3632996113446cbdf86e831f8a550a54",
+            "size": 911,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "uwnYYKXaOFq5G894rSWaLBlqMEOAYURJUWjFmaCiUJAkjg/XPudx8Oi9zJspfwSWcl9SmVM1kJ/IV8vEM7xqBg==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    },
     {
       "id": "nyawit.example-auth",
       "name": "Example Auth",
@@ -11,7 +224,7 @@
       "target-apps": [
         "nyawit-api"
       ],
-      "description": "Contoh ekstensi auth: header tanda tangan dari method dan URL ter-redaksi.",
+      "description": "Contoh ekstensi auth: menambah header X-Nyawit-Signature dari method dan URL ter-redaksi.",
       "publisher": {
         "id": "nyawit",
         "name": "Nyawit Dev",
@@ -19,82 +232,17 @@
         "official": true
       },
       "license": "MIT",
-      "repository": "https://example.invalid/nyawit/example-auth",
-      "readme": "apps/nyawit-api/README.md",
-      "preview": "https://example.invalid/preview/nyawit.example-auth.svg",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "apps/nyawit-api/extensions/nyawit.example-auth/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/nyawit.example-auth/preview.svg",
       "installs": 0,
+      "latest-stable": "0.1.0",
       "versions": [
-        {
-          "version": "0.3.0-beta.1",
-          "channel": "beta",
-          "yanked": false,
-          "released-at": "2026-12-23",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [
-            "auth.sign",
-            "variables.read"
-          ],
-          "changelog": "Beta: field key_id opsional. Hanya channel beta.",
-          "download": {
-            "url": "https://example.invalid/packages/nyawit.example-auth-0.3.0-beta.1.nyawit-ext",
-            "sha256": "57296dffca7e69bd6c177314bed3de8ace594c6315b582d70ec8cbcb5535f296",
-            "size": 306,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        },
-        {
-          "version": "0.2.0",
-          "channel": "stable",
-          "yanked": false,
-          "released-at": "2026-12-23",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [
-            "auth.sign",
-            "variables.read"
-          ],
-          "changelog": "Header key_id dari variabel non-secret; izin tidak berubah.",
-          "download": {
-            "url": "https://example.invalid/packages/nyawit.example-auth-0.2.0.nyawit-ext",
-            "sha256": "ac956d704ebd1a4a84e01ec82baf576fd02a61ec9393ffa61b1db1ec0ddad0d0",
-            "size": 299,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        },
         {
           "version": "0.1.0",
           "channel": "stable",
           "yanked": false,
-          "released-at": "2026-12-22",
+          "released-at": "2026-12-24",
           "api-version": "0.1.0",
           "standards": [
             {
@@ -110,276 +258,20 @@
             "auth.sign",
             "variables.read"
           ],
-          "changelog": "Rilis contoh pertama.",
+          "changelog": "Paket nyata pertama di registry resmi.",
           "download": {
-            "url": "https://example.invalid/packages/nyawit.example-auth-0.1.0.nyawit-ext",
-            "sha256": "11b25fe4a98a918dd98dcb66d16529b14fb3894a04c6fd33446b01ede9a17f92",
-            "size": 299,
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/nyawit.example-auth/nyawit.example-auth-0.1.0.nyawit-ext",
+            "sha256": "9fc6502d21f3eb9b88a928766736ad6b824bbbcb472542e54ea86d0333eb3413",
+            "size": 15470,
             "signature": {
               "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
+              "key-id": "nyawit-dev-2026",
+              "value": "emNuJQ0fOy0FjZOUhzFJ5feS3z0kon2hwSzX8xaiysPJJ6RjhfwoDT19uUW+xIzDuzPQZm7P4OaLfD3X33UnCQ==",
               "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
             }
           }
         }
-      ],
-      "latest-stable": "0.2.0"
-    },
-    {
-      "id": "nyawit.hutan-theme",
-      "name": "Hutan Theme",
-      "kind": "theme",
-      "target-apps": [
-        "nyawit-api"
-      ],
-      "description": "Tema data saja bernuansa hutan untuk Nyawit API.",
-      "publisher": {
-        "id": "nyawit",
-        "name": "Nyawit Dev",
-        "verified": true,
-        "official": true
-      },
-      "license": "MIT",
-      "repository": "https://example.invalid/nyawit/hutan-theme",
-      "readme": "apps/nyawit-api/README.md",
-      "preview": "https://example.invalid/preview/nyawit.hutan-theme.svg",
-      "installs": 0,
-      "versions": [
-        {
-          "version": "1.1.0",
-          "channel": "stable",
-          "yanked": false,
-          "released-at": "2026-12-23",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [],
-          "changelog": "Kontras teks editor dinaikkan.",
-          "download": {
-            "url": "https://example.invalid/packages/nyawit.hutan-theme-1.1.0.nyawit-ext",
-            "sha256": "6e4b8fd33e466ad3855ce2ec3a4f4c837306ee561a3ea3caa8131af67a13a0e8",
-            "size": 298,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "channel": "stable",
-          "yanked": false,
-          "released-at": "2026-12-20",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [],
-          "changelog": "Rilis pertama.",
-          "download": {
-            "url": "https://example.invalid/packages/nyawit.hutan-theme-1.0.0.nyawit-ext",
-            "sha256": "71dfa8b05c5d544f1216402caddf0f21258b124ec4914642d7dedb4ccdf2fd61",
-            "size": 298,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        }
-      ],
-      "latest-stable": "1.1.0"
-    },
-    {
-      "id": "contoh.faker-indonesia",
-      "name": "Faker Indonesia (Contoh Pihak Ketiga)",
-      "kind": "dynamic-variable",
-      "target-apps": [
-        "nyawit-api"
-      ],
-      "description": "Contoh dynamic variable nama/kota Indonesia. Publisher belum terverifikasi.",
-      "publisher": {
-        "id": "contoh",
-        "name": "Contoh Publisher",
-        "verified": false,
-        "official": false
-      },
-      "license": "MIT",
-      "repository": "https://example.invalid/contoh/faker-indonesia",
-      "readme": "apps/nyawit-api/README.md",
-      "preview": "https://example.invalid/preview/contoh.faker-indonesia.svg",
-      "installs": 0,
-      "versions": [
-        {
-          "version": "1.1.0",
-          "channel": "stable",
-          "yanked": false,
-          "released-at": "2026-12-23",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [
-            "variables.read"
-          ],
-          "changelog": "Perbaiki 1.0.0 yang di-yank.",
-          "download": {
-            "url": "https://example.invalid/packages/contoh.faker-indonesia-1.1.0.nyawit-ext",
-            "sha256": "6b4412dee73d68a9ed68d62282a79e58b150fd557f27950ff8ad83b402b5f41a",
-            "size": 302,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "channel": "stable",
-          "yanked": true,
-          "released-at": "2026-12-21",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [
-            "variables.read"
-          ],
-          "changelog": "Rilis pertama.",
-          "download": {
-            "url": "https://example.invalid/packages/contoh.faker-indonesia-1.0.0.nyawit-ext",
-            "sha256": "bb8bc0b9acb826817837b4b744a665053316bbbd52a3be3fec6d641b72b41f6a",
-            "size": 302,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          },
-          "yanked-reason": "Menghasilkan nilai kosong untuk kota tertentu; jangan pasang baru, gunakan 1.1.0."
-        }
-      ],
-      "latest-stable": "1.1.0"
-    },
-    {
-      "id": "nyawit.hutan-icons",
-      "name": "Hutan Icons",
-      "kind": "icons",
-      "target-apps": [
-        "nyawit-api"
-      ],
-      "description": "Contoh ikon untuk Nyawit API: satu id/versi/checksum, dinyatakan eksplisit untuk Nyawit API.",
-      "publisher": {
-        "id": "nyawit",
-        "name": "Nyawit Dev",
-        "verified": true,
-        "official": true
-      },
-      "license": "MIT",
-      "repository": "https://example.invalid/nyawit/hutan-icons",
-      "readme": "README.md",
-      "preview": "https://example.invalid/preview/nyawit.hutan-icons.svg",
-      "installs": 0,
-      "versions": [
-        {
-          "version": "1.1.0",
-          "channel": "stable",
-          "yanked": false,
-          "released-at": "2026-12-23",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [],
-          "changelog": "Ikon folder dan status baru.",
-          "download": {
-            "url": "https://example.invalid/packages/nyawit.hutan-icons-1.1.0.nyawit-ext",
-            "sha256": "bc146f5b68b7ff92e6eef6fb0c7f2571783a3f92d6f7a59116832365caf4ea10",
-            "size": 298,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "channel": "stable",
-          "yanked": false,
-          "released-at": "2026-12-20",
-          "api-version": "0.1.0",
-          "standards": [
-            {
-              "app": "nyawit-api",
-              "standard": "nyawit-api",
-              "standard-version": "0.1"
-            }
-          ],
-          "min-app-versions": {
-            "nyawit-api": "0.8.0"
-          },
-          "permissions": [],
-          "changelog": "Rilis pertama.",
-          "download": {
-            "url": "https://example.invalid/packages/nyawit.hutan-icons-1.0.0.nyawit-ext",
-            "sha256": "2392a911b34969a670274c846aada9bfa1b7653e8cb3f5a638a93a956fc77f22",
-            "size": 298,
-            "signature": {
-              "algorithm": "ed25519",
-              "key-id": "example-store-key-2026",
-              "value": "PLACEHOLDER-ED25519-SIGNATURE-NOT-VALID",
-              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
-            }
-          }
-        }
-      ],
-      "latest-stable": "1.1.0"
+      ]
     }
-  ],
-  "extension-count": 4
+  ]
 }

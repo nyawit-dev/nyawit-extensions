@@ -1,0 +1,9 @@
+id = "dev.nyawit.theme-hutan"
+name = "Hutan"
+version = "0.1.0"
+api-version = "0.1.0"
+kind = "theme"
+description = "Tema hijau hutan bawaan Nyawit."
+author = "Nyawit Dev"
+license = "GPL-3.0-or-later"
+permissions = []

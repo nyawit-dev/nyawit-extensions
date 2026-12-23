@@ -1,0 +1,9 @@
+id = "dev.nyawit.icons-dasar"
+name = "Ikon Dasar"
+version = "0.1.0"
+api-version = "0.1.0"
+kind = "icons"
+description = "Paket ikon dasar bawaan Nyawit (path SVG 24x24)."
+author = "Nyawit Dev"
+license = "GPL-3.0-or-later"
+permissions = []
