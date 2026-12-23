@@ -1,7 +1,7 @@
 # Standar Inti Bersama (ringkasan contoh)
 
 Berlaku untuk semua aplikasi Nyawit. Dokumen normatifnya
-`docs/EXTENSION-STANDARD.md` §15–§21; ringkasan ini tidak menggantikannya.
+`nyawit-api.md` §15–§21 di folder ini; ringkasan ini tidak menggantikannya.
 
 - Ekstensi berkode adalah WASM di sandbox; ekstensi data (tema, ikon,
   snippet) tanpa kode. Bukan native library, bukan proses bebas.
