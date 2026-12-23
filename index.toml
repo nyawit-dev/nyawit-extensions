@@ -28,19 +28,19 @@ fingerprint = "PLACEHOLDER-FINGERPRINT-VERIFY-OUT-OF-BAND"
 [[shards]]
 app = "nyawit-api"
 url = "apps/nyawit-api/index.json"
-sha256 = "3771976e7767f1055c37840ba646e1c4d861d59bd1fd53528fbff5c2eda37e1b"
+sha256 = "062d148922ac6240d8c86f9a41477170bd80a63767c0db3cd5fba62e85ce7715"
 extension-count = 4
 
 [[shards]]
 app = "editor"
 url = "apps/editor/index.json"
-sha256 = "503fa262dd5b9c6e67bbec7398e26e3617bc941e51942902479e96c8b1e62e0e"
+sha256 = "1a34ca84487f90dcc1eaf2b4bf1be0ce7cc641bbe1adf7f915204e9c38af8c06"
 extension-count = 3
 
 [[shards]]
 app = "launcher"
 url = "apps/launcher/index.json"
-sha256 = "2db5fb5aba9d3077f4bc53a5c02e1a3badcee68b299487edd37a03f86e4010a2"
+sha256 = "4138a61f114f21e67d0227603060ea83af27032d668e25130ca035ff98cf42d0"
 extension-count = 2
 
 [[extensions]]
@@ -51,8 +51,8 @@ target-apps = ["nyawit-api"]
 description = "Contoh ekstensi auth: header tanda tangan dari method dan URL ter-redaksi."
 license = "MIT"
 repository = "https://example.invalid/nyawit/example-auth"
-readme = "extensions/nyawit.example-auth/README.md"
-preview = "extensions/nyawit.example-auth/assets/preview.svg"
+readme = "apps/nyawit-api/README.md"
+preview = "assets/preview-nyawit-api.svg"
 installs = 0
 latest-stable = "0.2.0"
 [extensions.publisher]
@@ -351,8 +351,8 @@ target-apps = ["editor"]
 description = "Contoh tema editor: token sintaks dan UI editor, tanpa kode."
 license = "MIT"
 repository = "https://example.invalid/nyawit/editor-hutan-theme"
-readme = "extensions/nyawit.editor-hutan-theme/README.md"
-preview = "extensions/nyawit.editor-hutan-theme/assets/preview.svg"
+readme = "apps/editor/README.md"
+preview = "assets/preview-editor.svg"
 installs = 0
 latest-stable = "1.1.0"
 [extensions.publisher]
@@ -456,8 +456,8 @@ target-apps = ["launcher"]
 description = "Contoh widget jam launcher: pohon komponen deklaratif, digambar launcher."
 license = "MIT"
 repository = "https://example.invalid/nyawit/launcher-jam-hutan"
-readme = "extensions/nyawit.launcher-jam-hutan/README.md"
-preview = "extensions/nyawit.launcher-jam-hutan/assets/preview.svg"
+readme = "apps/launcher/README.md"
+preview = "assets/preview-launcher.svg"
 installs = 0
 latest-stable = "0.2.0"
 [extensions.publisher]

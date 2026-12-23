@@ -129,8 +129,8 @@
       },
       "license": "MIT",
       "repository": "https://example.invalid/nyawit/launcher-jam-hutan",
-      "readme": "extensions/nyawit.launcher-jam-hutan/README.md",
-      "preview": "extensions/nyawit.launcher-jam-hutan/assets/preview.svg",
+      "readme": "apps/launcher/README.md",
+      "preview": "assets/preview-launcher.svg",
       "installs": 0,
       "versions": [
         {
@@ -200,5 +200,6 @@
       ],
       "latest-stable": "0.2.0"
     }
-  ]
+  ],
+  "extension-count": 2
 }

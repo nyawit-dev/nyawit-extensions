@@ -20,8 +20,8 @@
       },
       "license": "MIT",
       "repository": "https://example.invalid/nyawit/example-auth",
-      "readme": "extensions/nyawit.example-auth/README.md",
-      "preview": "extensions/nyawit.example-auth/assets/preview.svg",
+      "readme": "apps/nyawit-api/README.md",
+      "preview": "assets/preview-nyawit-api.svg",
       "installs": 0,
       "versions": [
         {
@@ -406,5 +406,6 @@
       ],
       "latest-stable": "1.1.0"
     }
-  ]
+  ],
+  "extension-count": 4
 }

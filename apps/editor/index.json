@@ -129,8 +129,8 @@
       },
       "license": "MIT",
       "repository": "https://example.invalid/nyawit/editor-hutan-theme",
-      "readme": "extensions/nyawit.editor-hutan-theme/README.md",
-      "preview": "extensions/nyawit.editor-hutan-theme/assets/preview.svg",
+      "readme": "apps/editor/README.md",
+      "preview": "assets/preview-editor.svg",
       "installs": 0,
       "versions": [
         {
@@ -249,5 +249,6 @@
       ],
       "latest-stable": "0.1.0"
     }
-  ]
+  ],
+  "extension-count": 3
 }

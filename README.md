@@ -29,7 +29,6 @@ apps/nyawit-api/index.json     # shard katalog sekat Nyawit API (+ README.md)
 apps/editor/index.json         # shard katalog sekat editor (+ README.md)
 apps/launcher/index.json       # shard katalog sekat launcher (+ README.md)
 standards/                     # standar inti bersama + standar per aplikasi
-extensions/<id>/README.md      # contoh dokumentasi ekstensi + assets/preview.svg
 packages/*.nyawit-ext          # paket placeholder (teks, bukan paket pasang)
 assets/*.svg                   # preview placeholder SVG lokal
 validate.py                    # pemeriksa konsistensi contoh (python3, tanpa cargo)
