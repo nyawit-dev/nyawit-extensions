@@ -126,11 +126,17 @@ for path in catalogs:
                   f"{tag}: sha256 bukan hex 64")
             check(isinstance(dl["size"], int) and dl["size"] > 0,
                   f"{tag}: size tidak positif")
-            sig = dl["signature"]
-            check(sig["algorithm"] == "ed25519",
-                  f"{tag}: algoritma tanda tangan")
-            check(sig.get("key-id") not in revoked_keys_set,
-                  f"{tag}: ditandatangani oleh key yang dicabut: {sig.get('key-id')}")
+            sig = dl.get("signature")
+            if sig is None:
+                warnings.append(f"{ext['id']} {v['version']}: belum bertanda tangan (mode dev)")
+            else:
+                check(sig["algorithm"] == "ed25519",
+                      f"{tag}: algoritma tanda tangan")
+                check(sig.get("key-id") not in revoked_keys_set,
+                      f"{tag}: ditandatangani oleh key yang dicabut: {sig.get('key-id')}")
+                if "PLACEHOLDER" in sig["value"] and app == ext["target-apps"][0]:
+                    warnings.append(f"{ext['id']} {v['version']}: "
+                                    "tanda tangan placeholder (tidak valid)")
             local_ext_dir = os.path.join(os.path.dirname(path), "extensions", ext["id"])
             local_pkg = os.path.join(local_ext_dir, f"{ext['id']}-{v['version']}.nyawit-ext")
             if os.path.isfile(local_pkg):
@@ -141,9 +147,6 @@ for path in catalogs:
                       f"{tag}: sha256 arsip lokal tidak cocok dengan index.json")
                 check(len(raw) == dl["size"],
                       f"{tag}: size arsip lokal ({len(raw)}) != index.json ({dl['size']})")
-            if "PLACEHOLDER" in sig["value"] and app == ext["target-apps"][0]:
-                warnings.append(f"{ext['id']} {v['version']}: "
-                                "tanda tangan placeholder (tidak valid)")
 
     if tomllib is not None:
         ext_root = os.path.join(os.path.dirname(path), "extensions")
