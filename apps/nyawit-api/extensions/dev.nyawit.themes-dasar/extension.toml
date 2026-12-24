@@ -1,0 +1,10 @@
+id = "dev.nyawit.themes-dasar"
+name = "Tema Dasar"
+version = "0.1.0"
+api-version = "0.2.0"
+kind = "theme"
+description = "Paket tema bawaan Nyawit (Hutan gelap dan Siang terang)."
+author = "Nyawit Dev"
+license = "GPL-3.0-or-later"
+permissions = []
+themes = ["themes/hutan.json", "themes/siang.json"]

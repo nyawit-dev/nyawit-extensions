@@ -1,0 +1,17 @@
+{
+  "name": "Hutan",
+  "dark": true,
+  "colors": {
+    "background": "#101a12",
+    "error": "#e26d5c",
+    "on_primary": "#0c1409",
+    "primary": "#7fb069",
+    "secondary": "#d9a441",
+    "success": "#8fce6e",
+    "surface": "#18241a",
+    "surface_variant": "#22301f",
+    "text": "#e6f0e4",
+    "text_muted": "#9db89a",
+    "warning": "#e3b341"
+  }
+}
