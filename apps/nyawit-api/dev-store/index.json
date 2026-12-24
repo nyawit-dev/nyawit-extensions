@@ -1,0 +1,173 @@
+{
+  "schema-version": 1,
+  "store-id": "nyawit-dev-preview",
+  "app": "nyawit-api",
+  "generated-at": "2026-12-24T08:50:00Z",
+  "extension-count": 3,
+  "extensions": [
+    {
+      "id": "dev.nyawit.themes-dasar",
+      "name": "Tema Dasar",
+      "kind": "theme",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Gabungan tema Hutan (gelap) dan Siang (terang) dalam satu ekstensi.",
+      "publisher": {
+        "id": "nyawit-dev-preview",
+        "name": "Nyawit Dev Preview",
+        "verified": false,
+        "official": false
+      },
+      "license": "GPL-3.0-or-later",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/README.md",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.2.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.2"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.9.0"
+          },
+          "permissions": [],
+          "changelog": "Paket uji dev preview bertanda tangan Ed25519 (pinned key).",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/dev.nyawit.themes-dasar-0.1.0.nyawit-ext",
+            "sha256": "052779c5193093c74ac8719e4b7666756a863dc8d7006da8a6e8cdd42acb4971",
+            "size": 815,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-preview-2026",
+              "value": "3caGWf6swRrTWXC4teVO0r7q9yITFQCbp2p0N4O07ZMXoRT7uJ2c5a/zx+VP5p9D/UuwfLHWPaUCX0N6swoPBA==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev.nyawit.component-style-pack",
+      "name": "Component Style Pack",
+      "kind": "component",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Dua preset components.json (Rounded Pill & Compact Sharp) plus slot status.badge.",
+      "publisher": {
+        "id": "nyawit-dev-preview",
+        "name": "Nyawit Dev Preview",
+        "verified": false,
+        "official": false
+      },
+      "license": "MIT",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/README.md",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.2.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.2"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.9.0"
+          },
+          "permissions": [
+            "ui.component"
+          ],
+          "changelog": "Paket uji dev preview bertanda tangan Ed25519 (pinned key).",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/dev.nyawit.component-style-pack-0.1.0.nyawit-ext",
+            "sha256": "daa6c61fb0348b5736c6c18ae4f86c9cd4e7b817a1ff2a904de0859468e0ecce",
+            "size": 1418,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-preview-2026",
+              "value": "WTOidZGocw6LikEWi3f8+bxjZqaTyUalP6gvb2Ff2E66T1T5iaLltTVwFzYwRKdQg6+MdH9SC7mKYTUrcobrDg==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev.nyawit.ui-dashboard",
+      "name": "UI Dashboard",
+      "kind": "ui",
+      "target-apps": [
+        "nyawit-api"
+      ],
+      "description": "Dashboard deklaratif dengan card, input, switch, checkbox, select, table, progress, tooltip, dan canvas 2D.",
+      "publisher": {
+        "id": "nyawit-dev-preview",
+        "name": "Nyawit Dev Preview",
+        "verified": false,
+        "official": false
+      },
+      "license": "MIT",
+      "repository": "https://github.com/nyawit-dev/nyawit-extensions",
+      "readme": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/README.md",
+      "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/README.md",
+      "installs": 0,
+      "latest-stable": "0.1.0",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-24",
+          "api-version": "0.2.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.2"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.9.0"
+          },
+          "permissions": [
+            "ui.panel",
+            "variables.read"
+          ],
+          "changelog": "Paket uji dev preview bertanda tangan Ed25519 (pinned key).",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/dev.nyawit.ui-dashboard-0.1.0.nyawit-ext",
+            "sha256": "9b22bb62ad364d165bcfffa45553d3d2d56dae1a57fb4d3fb3189ff8c54056f3",
+            "size": 3097,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-preview-2026",
+              "value": "BTQkbAAf/5er5vAE8mrPpo+/VIjgnQ5OnYrSL4zR41H5eYU10Ol+h+GQaD52mJGyAlAaaL3ssK1d3KQ8j8KGDA==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

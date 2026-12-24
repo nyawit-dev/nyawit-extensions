@@ -24,7 +24,7 @@ berisi `extension.toml`, payload, `README.md` dengan preview, dan paket
 - `dev.nyawit.snippets-dasar` — paket snippet dasar (data)
 - `nyawit.example-auth` — auth WASM, izin `auth.sign` + `variables.read`
 
-Paket siap uji lokal (Component Model `api-version = "0.2.0"`, menunggu tanda tangan resmi `nyawit-dev-2026` sebelum masuk `index.json`):
+Paket siap uji (Component Model `api-version = "0.2.0"`, menunggu tanda tangan resmi `nyawit-dev-2026` sebelum masuk `index.json` — sudah tersedia juga di dev store terpisah [`dev-store/`](dev-store/README.md) dengan Ed25519 pinned key):
 
 - `extensions/dev.nyawit.themes-dasar/` — gabungan tema **Hutan** + **Siang**
 - `extensions/dev.nyawit.component-style-pack/` — `component_style_pack.wasm` + dua preset `components.json` (**Rounded Pill** & **Compact Sharp**) + slot `status.badge`
