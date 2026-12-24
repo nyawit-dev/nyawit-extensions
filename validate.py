@@ -11,10 +11,23 @@ ada. Tanda tangan placeholder adalah peringatan, bukan kelulusan:
 katalog contoh ini bukan store live.
 """
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
+try:
+    import tomllib
+except ImportError:  # Python < 3.11
+    tomllib = None
+
+SUPPORTED_API_RE = re.compile(r"^0\.[123]\.\d+$")
+KNOWN_KINDS = {
+    "theme", "icons", "snippets", "dynamic-variable", "auth", "transform",
+    "importer", "exporter", "codegen", "integration", "ui", "protocol",
+    "component",
+}
+SETTING_TYPES = {"string", "bool", "number", "select"}
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 errors, warnings = [], []
@@ -57,6 +70,13 @@ for path in catalogs:
     check(data["app"] == app, f"{app}: field app salah")
     check(data["extension-count"] == len(data["extensions"]),
           f"{app}: extension-count salah")
+    if "expires-at-unix" in data:
+        check(isinstance(data["expires-at-unix"], int) and data["expires-at-unix"] > 0,
+              f"{app}: expires-at-unix harus integer positif")
+    revoked_keys = data.get("revoked-keys", [])
+    check(isinstance(revoked_keys, list) and all(isinstance(k, str) for k in revoked_keys),
+          f"{app}: revoked-keys harus array string")
+    revoked_keys_set = set(revoked_keys) if isinstance(revoked_keys, list) else set()
     seen = set()
     for ext in data["extensions"]:
         tag0 = f"{app}/{ext['id']}"
@@ -94,6 +114,8 @@ for path in catalogs:
                   f"{tag}: min-app-versions tidak mencakup semua target-apps")
             check(len(v["permissions"]) == len(set(v["permissions"])),
                   f"{tag}: izin duplikat")
+            check(SUPPORTED_API_RE.match(str(v.get("api-version", ""))) is not None,
+                  f"{tag}: api-version {v.get('api-version')!r} di luar 0.1.x/0.2.x/0.3.x")
             if v["yanked"]:
                 check(bool(v.get("yanked-reason")),
                       f"{tag}: yanked tanpa alasan")
@@ -107,9 +129,51 @@ for path in catalogs:
             sig = dl["signature"]
             check(sig["algorithm"] == "ed25519",
                   f"{tag}: algoritma tanda tangan")
+            check(sig.get("key-id") not in revoked_keys_set,
+                  f"{tag}: ditandatangani oleh key yang dicabut: {sig.get('key-id')}")
+            local_ext_dir = os.path.join(os.path.dirname(path), "extensions", ext["id"])
+            local_pkg = os.path.join(local_ext_dir, f"{ext['id']}-{v['version']}.nyawit-ext")
+            if os.path.isfile(local_pkg):
+                with open(local_pkg, "rb") as f:
+                    raw = f.read()
+                actual_sha = hashlib.sha256(raw).hexdigest()
+                check(actual_sha == dl["sha256"],
+                      f"{tag}: sha256 arsip lokal tidak cocok dengan index.json")
+                check(len(raw) == dl["size"],
+                      f"{tag}: size arsip lokal ({len(raw)}) != index.json ({dl['size']})")
             if "PLACEHOLDER" in sig["value"] and app == ext["target-apps"][0]:
                 warnings.append(f"{ext['id']} {v['version']}: "
                                 "tanda tangan placeholder (tidak valid)")
+
+    if tomllib is not None:
+        ext_root = os.path.join(os.path.dirname(path), "extensions")
+        for manifest_path in sorted(glob.glob(os.path.join(ext_root, "*", "extension.toml"))):
+            rel = os.path.relpath(manifest_path, ROOT)
+            with open(manifest_path, "rb") as f:
+                m = tomllib.load(f)
+            api_ver = str(m.get("api-version", m.get("api_version", "")))
+            check(SUPPORTED_API_RE.match(api_ver) is not None,
+                  f"{rel}: api-version {api_ver!r} di luar 0.1.x/0.2.x/0.3.x")
+            caps = m.get("capabilities", [])
+            check(isinstance(caps, list) and all(c in KNOWN_KINDS for c in caps),
+                  f"{rel}: capabilities tidak dikenal: {caps}")
+            check(len(caps) == len(set(caps)), f"{rel}: capabilities duplikat")
+            cmds = m.get("commands", [])
+            cmd_ids = [c.get("id", "") for c in cmds]
+            check(all(bool(c.get("id")) and bool(c.get("title")) for c in cmds),
+                  f"{rel}: commands wajib id & title")
+            check(len(cmd_ids) == len(set(cmd_ids)), f"{rel}: command id duplikat")
+            settings = m.get("settings", [])
+            skeys = [s.get("key", "") for s in settings]
+            check(all(bool(s.get("key")) and bool(s.get("title"))
+                      and s.get("type", "string") in SETTING_TYPES for s in settings),
+                  f"{rel}: settings wajib key, title, dan type valid")
+            check(len(skeys) == len(set(skeys)), f"{rel}: setting key duplikat")
+            views = m.get("views", [])
+            vids = [vw.get("id", "") for vw in views]
+            check(all(bool(vw.get("id")) and bool(vw.get("title")) for vw in views),
+                  f"{rel}: views wajib id & title")
+            check(len(vids) == len(set(vids)), f"{rel}: view id duplikat")
 
 for w in warnings:
     print(f"PERINGATAN: {w}")

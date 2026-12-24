@@ -3,8 +3,16 @@
 Katalog: `index.json` di folder ini — satu-satunya katalog aplikasi ini.
 Aplikasi Nyawit API hanya mengunduh shard ini dan hanya menampilkan/
 memasang ekstensi yang `target-apps`-nya memuat `nyawit-api`.
-Standar: `nyawit-api` 0.1, resmi di `standard.md` di folder ini.
+Standar: `nyawit-api` 0.2/0.3 (kompatibel mundur dengan paket `0.1.0`),
+resmi di `standard.md` di folder ini.
 Kunci publik tanda tangan katalog: `signing-key.pub` (Ed25519, DER hex).
+
+Versi API host yang diterima validator CI (`validate.py`):
+- `0.1.x` — legacy core-WASM (`wasm32-unknown-unknown`)
+- `0.2.x` — WebAssembly Component Model (`wasm32-wasip2`, mendukung `capabilities` multi-kapabilitas serta contribution points `[[commands]]`, `[[settings]]`, `[[views]]`)
+- `0.3.x` — Component Model lanjutan (`storage`, `http` allowlist, scoped `collections`, dan `audit`)
+
+Pengemasan, inspeksi, dan penandatanganan paket dapat dilakukan lewat CLI `nyawit-ext-cli` (`new`, `build`, `validate`, `package`, `inspect`, `keygen`, `sign`) di repo `nyawit-api-rust`.
 
 Ekstensi nyata yang bisa dipasang ada di `extensions/<id>/`, masing-masing
 berisi `extension.toml`, payload, `README.md` dengan preview, dan paket
