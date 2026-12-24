@@ -1,0 +1,15 @@
+id = "dev.nyawit.ui-dashboard"
+name = "UI Dashboard"
+version = "0.1.0"
+api-version = "0.2.0"
+kind = "ui"
+description = "Dashboard deklaratif dengan card, input, switch, checkbox, select, table, progress, tooltip, dan canvas 2D."
+author = "Nyawit Dev"
+license = "MIT"
+permissions = ["ui.panel", "variables.read"]
+entry = "ui_dashboard.wasm"
+
+[[views]]
+id = "dashboard"
+title = "API Health Dashboard"
+location = "workspace"

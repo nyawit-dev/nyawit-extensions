@@ -24,6 +24,12 @@ berisi `extension.toml`, payload, `README.md` dengan preview, dan paket
 - `dev.nyawit.snippets-dasar` — paket snippet dasar (data)
 - `nyawit.example-auth` — auth WASM, izin `auth.sign` + `variables.read`
 
+Paket siap uji lokal (Component Model `api-version = "0.2.0"`, menunggu tanda tangan resmi `nyawit-dev-2026` sebelum masuk `index.json`):
+
+- `extensions/dev.nyawit.themes-dasar/` — gabungan tema **Hutan** + **Siang**
+- `extensions/dev.nyawit.component-style-pack/` — `component_style_pack.wasm` + dua preset `components.json` (**Rounded Pill** & **Compact Sharp**) + slot `status.badge`
+- `extensions/dev.nyawit.ui-dashboard/` — `ui_dashboard.wasm` + 13-node `UiTree` (`card`, `canvas` 2D, `table`, `progress`, `select`, `input`, `switch`, `checkbox`, `tooltip`, `button`) + `[[views]]` workspace mandiri
+
 Contoh template sumber (belum masuk katalog bertanda tangan) ada di `examples/`:
 
 - `examples/component-style-pack/` — contoh ekstensi `component` (`api-version = "0.2.0"`) dengan dua preset `components.json` dan slot `status.badge`

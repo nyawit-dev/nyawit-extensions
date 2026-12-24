@@ -1,0 +1,12 @@
+{
+  "name": "Rounded Pill",
+  "button_radius": 16,
+  "input_radius": 12,
+  "card_radius": 18,
+  "badge_radius": 12,
+  "button_height_delta": 2,
+  "padding_scale": 1.15,
+  "border_width": 1.0,
+  "font_size_delta": 0.0,
+  "colors": { "border_color": "#4f6d5a" }
+}

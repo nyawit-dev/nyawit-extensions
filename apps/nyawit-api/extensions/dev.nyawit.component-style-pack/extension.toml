@@ -1,0 +1,16 @@
+id = "dev.nyawit.component-style-pack"
+name = "Component Style Pack"
+version = "0.1.0"
+api-version = "0.2.0"
+kind = "component"
+description = "Dua preset components.json (Rounded Pill & Compact Sharp) plus slot status.badge."
+author = "Nyawit Dev"
+license = "MIT"
+permissions = ["ui.component"]
+entry = "component_style_pack.wasm"
+components = ["styles/rounded.json", "styles/compact.json"]
+
+[[views]]
+id = "status.badge"
+title = "Style Pack Badge"
+location = "status.badge"
