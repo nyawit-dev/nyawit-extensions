@@ -1,0 +1,14 @@
+{
+  "name": "Compact Sharp",
+  "button_radius": 2,
+  "input_radius": 2,
+  "card_radius": 4,
+  "badge_radius": 2,
+  "button_height_delta": -2,
+  "padding_scale": 0.85,
+  "border_width": 1.5,
+  "font_size_delta": -0.5,
+  "colors": {
+    "border_color": "#5d6b7a"
+  }
+}

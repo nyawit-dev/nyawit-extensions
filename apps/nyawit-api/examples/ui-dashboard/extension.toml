@@ -1,0 +1,15 @@
+id = "dev.nyawit.ui-dashboard"
+name = "UI Dashboard Example"
+version = "0.1.0"
+api-version = "0.2.0"
+kind = "ui"
+description = "Example ui extension showcasing the expanded declarative UiTree widgets and 2D canvas primitives."
+author = "Nyawit Dev"
+license = "MIT"
+permissions = ["ui.panel", "variables.read"]
+entry = "ui_dashboard.wasm"
+
+[[views]]
+id = "dashboard"
+title = "API Health Dashboard"
+location = "workspace"

@@ -23,3 +23,8 @@ berisi `extension.toml`, payload, `README.md` dengan preview, dan paket
 - `dev.nyawit.icons-dasar` — paket ikon dasar (data)
 - `dev.nyawit.snippets-dasar` — paket snippet dasar (data)
 - `nyawit.example-auth` — auth WASM, izin `auth.sign` + `variables.read`
+
+Contoh template sumber (belum masuk katalog bertanda tangan) ada di `examples/`:
+
+- `examples/component-style-pack/` — contoh ekstensi `component` (`api-version = "0.2.0"`) dengan dua preset `components.json` dan slot `status.badge`
+- `examples/ui-dashboard/` — contoh ekstensi `ui` (`api-version = "0.2.0"`) dengan widget `UiTree` lengkap, `canvas` 2D, dan `[[views]]` workspace mandiri

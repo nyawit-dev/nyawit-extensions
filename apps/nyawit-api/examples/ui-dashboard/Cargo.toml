@@ -1,0 +1,14 @@
+[package]
+name = "ui-dashboard"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Saat membangun lokal di samping repo nyawit-api-rust, Anda bisa menimpa
+# dengan: nyawit-extension-api = { path = "../nyawit-api-rust/crates/nyawit-extension-api" }
+nyawit-extension-api = { git = "https://github.com/nyawit-dev/nyawit-api-rust.git", branch = "feature-experimental" }
