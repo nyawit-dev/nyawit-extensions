@@ -2,7 +2,7 @@
   "schema-version": 1,
   "store-id": "nyawit-dev-preview",
   "app": "nyawit-api",
-  "generated-at": "2026-12-24T08:50:00Z",
+  "generated-at": "2026-12-28T08:30:00Z",
   "extension-count": 3,
   "extensions": [
     {
@@ -16,16 +16,47 @@
       "publisher": {
         "id": "nyawit-dev-preview",
         "name": "Nyawit Dev Preview",
-        "verified": false,
-        "official": false
+        "verified": true,
+        "official": true
       },
       "license": "GPL-3.0-or-later",
       "repository": "https://github.com/nyawit-dev/nyawit-extensions",
       "readme": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/README.md",
       "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/README.md",
       "installs": 0,
-      "latest-stable": "0.1.0",
+      "latest-stable": "0.2.0",
       "versions": [
+        {
+          "version": "0.2.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-28",
+          "api-version": "0.4.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.4"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.12.0"
+          },
+          "permissions": [],
+          "capabilities": [],
+          "changelog": "Disesuaikan ke kontrak WIT v0.4.0 (api-version 0.4.0, standar 0.4); guest WASM dibangun ulang sebagai komponen v0.4, paket ditandatangani resmi nyawit-dev-2026.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/dev.nyawit.themes-dasar-0.2.0.nyawit-ext",
+            "sha256": "90777cee2fc273b1340e54ba61ec58d87d50c7a69ad117e823bdf173707ff9b2",
+            "size": 808,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "/0A8VN6T2tDu9iwGkvpWSQLjDgckWRXJyWNfxcnw1e70E9dsOBWTRR35wJw9aGfwaNArGy5qZXJL9By+8c2oCg==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        },
         {
           "version": "0.1.0",
           "channel": "stable",
@@ -43,6 +74,7 @@
             "nyawit-api": "0.9.0"
           },
           "permissions": [],
+          "capabilities": [],
           "changelog": "Paket uji dev preview bertanda tangan Ed25519 (pinned key).",
           "download": {
             "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.themes-dasar/dev.nyawit.themes-dasar-0.1.0.nyawit-ext",
@@ -50,8 +82,8 @@
             "size": 815,
             "signature": {
               "algorithm": "ed25519",
-              "key-id": "nyawit-dev-preview-2026",
-              "value": "3caGWf6swRrTWXC4teVO0r7q9yITFQCbp2p0N4O07ZMXoRT7uJ2c5a/zx+VP5p9D/UuwfLHWPaUCX0N6swoPBA==",
+              "key-id": "nyawit-dev-2026",
+              "value": "Jyd19k34S1cRUmHLL68m3/5V5xKjCvUkO+OeX8Isx+N96eZrpP6K1REeQNg0jrN1yu/BKaA39Lsz/mKEVf6oAg==",
               "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
             }
           }
@@ -69,16 +101,49 @@
       "publisher": {
         "id": "nyawit-dev-preview",
         "name": "Nyawit Dev Preview",
-        "verified": false,
-        "official": false
+        "verified": true,
+        "official": true
       },
       "license": "MIT",
       "repository": "https://github.com/nyawit-dev/nyawit-extensions",
       "readme": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/README.md",
       "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/README.md",
       "installs": 0,
-      "latest-stable": "0.1.0",
+      "latest-stable": "0.2.0",
       "versions": [
+        {
+          "version": "0.2.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-28",
+          "api-version": "0.4.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.4"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.12.0"
+          },
+          "permissions": [
+            "ui.component"
+          ],
+          "capabilities": [],
+          "changelog": "Disesuaikan ke kontrak WIT v0.4.0 (api-version 0.4.0, standar 0.4); guest WASM dibangun ulang sebagai komponen v0.4, paket ditandatangani resmi nyawit-dev-2026.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/dev.nyawit.component-style-pack-0.2.0.nyawit-ext",
+            "sha256": "fe45507a8f78f6112b7e577e1f209761a671cf7935b3f2f32319069898182afd",
+            "size": 8239,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "jlxgqhmrgpvN0PrmbwlbvCBqIAKlPtYQFMrfF9/K8DFMZkL4Ubpgmu4SsHScTBmqS/YnEv4/n4ELSQkjZUFlBA==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        },
         {
           "version": "0.1.0",
           "channel": "stable",
@@ -98,6 +163,7 @@
           "permissions": [
             "ui.component"
           ],
+          "capabilities": [],
           "changelog": "Paket uji dev preview bertanda tangan Ed25519 (pinned key).",
           "download": {
             "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.component-style-pack/dev.nyawit.component-style-pack-0.1.0.nyawit-ext",
@@ -105,8 +171,8 @@
             "size": 1418,
             "signature": {
               "algorithm": "ed25519",
-              "key-id": "nyawit-dev-preview-2026",
-              "value": "WTOidZGocw6LikEWi3f8+bxjZqaTyUalP6gvb2Ff2E66T1T5iaLltTVwFzYwRKdQg6+MdH9SC7mKYTUrcobrDg==",
+              "key-id": "nyawit-dev-2026",
+              "value": "VTbhDAbD4oYNSdyduF6nGCyfrW/YEMx/jrTm7NrfwllgdBTsjxSwDaittoOkhhZlPdCs1yqcJ+EZUWg3JFPrCA==",
               "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
             }
           }
@@ -124,16 +190,50 @@
       "publisher": {
         "id": "nyawit-dev-preview",
         "name": "Nyawit Dev Preview",
-        "verified": false,
-        "official": false
+        "verified": true,
+        "official": true
       },
       "license": "MIT",
       "repository": "https://github.com/nyawit-dev/nyawit-extensions",
       "readme": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/README.md",
       "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/README.md",
       "installs": 0,
-      "latest-stable": "0.1.0",
+      "latest-stable": "0.2.0",
       "versions": [
+        {
+          "version": "0.2.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-28",
+          "api-version": "0.4.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.4"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.12.0"
+          },
+          "permissions": [
+            "ui.panel",
+            "variables.read"
+          ],
+          "capabilities": [],
+          "changelog": "Disesuaikan ke kontrak WIT v0.4.0 (api-version 0.4.0, standar 0.4); guest WASM dibangun ulang sebagai komponen v0.4, paket ditandatangani resmi nyawit-dev-2026.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/dev.nyawit.ui-dashboard-0.2.0.nyawit-ext",
+            "sha256": "d6b69415dfc278e5ec3fdde4de2e3bb2ebf8612fec7c0257e7a39be5f52a0548",
+            "size": 9854,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "9ZT+XbISv6h60j1U0rW+RlqdNHCRWw7S627Jnv8POhQeMAJNNfpZPdmhsow+g0t0tGfcDupJdHOo03wYimFmDw==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        },
         {
           "version": "0.1.0",
           "channel": "stable",
@@ -154,6 +254,7 @@
             "ui.panel",
             "variables.read"
           ],
+          "capabilities": [],
           "changelog": "Paket uji dev preview bertanda tangan Ed25519 (pinned key).",
           "download": {
             "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.ui-dashboard/dev.nyawit.ui-dashboard-0.1.0.nyawit-ext",
@@ -161,8 +262,8 @@
             "size": 3097,
             "signature": {
               "algorithm": "ed25519",
-              "key-id": "nyawit-dev-preview-2026",
-              "value": "BTQkbAAf/5er5vAE8mrPpo+/VIjgnQ5OnYrSL4zR41H5eYU10Ol+h+GQaD52mJGyAlAaaL3ssK1d3KQ8j8KGDA==",
+              "key-id": "nyawit-dev-2026",
+              "value": "+DmzYT53p7IEjHhblCR+FmKbQPJkv5BK3rv0Ueg2PCi7vb5qQbIyiYqFajsJyPxorgURg02eqxdzgj8ddqisCw==",
               "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
             }
           }

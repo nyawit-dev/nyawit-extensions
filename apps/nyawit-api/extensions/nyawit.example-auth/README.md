@@ -6,7 +6,8 @@ Contoh ekstensi auth: menambah header X-Nyawit-Signature dari method dan URL ter
 
 - ID: `nyawit.example-auth`
 - Kind: `auth`
-- Version: 0.1.0
+- Version: 0.2.0
+- API version: 0.4.0
 - License: MIT
 - Permissions: auth.sign, variables.read
 

@@ -1,21 +1,23 @@
-//! Example `component` extension demonstrating `components.json` style token
-//! packs alongside a declarative `status.badge` chrome slot override.
+//! Example `component` extension for the WIT v0.4.0
+//! `component-extension` world: two `components.json` style token
+//! packs plus a declarative `status.badge` chrome slot override.
+//! No Nyawit SDK: bindings come from `wit-bindgen` over
+//! `wit/nyawit.wit`. The manifest declares the slot as a view whose
+//! id is `status.badge` (host view locations are sidebar/panel/tab/
+//! dialog/settings/window; the slot is matched by view id).
 
-use nyawit_extension_api::{Extension, UiDirection, UiNode, UiTree, register_extension};
+wit_bindgen::generate!({ path: "wit", world: "component-extension" });
 
-struct ComponentStylePack;
+use crate::nyawit::extensions::host::{UiDirection, UiNode};
 
-impl Extension for ComponentStylePack {
-    fn new() -> Self {
-        Self
-    }
+struct Component;
 
+impl Guest for Component {
     fn render_component(
-        &self,
-        component_id: &str,
-        _props_json: &str,
+        component_id: String,
+        _props_json: String,
     ) -> Result<UiTree, String> {
-        let label = match component_id {
+        let label = match component_id.as_str() {
             "status.badge" => "Style Pack Active",
             other => other,
         };
@@ -30,6 +32,10 @@ impl Extension for ComponentStylePack {
             }],
         })
     }
+
+    fn on_component_event(_event: UiEvent) -> Result<Option<UiTree>, String> {
+        Ok(None)
+    }
 }
 
-register_extension!(ComponentStylePack);
+export!(Component);

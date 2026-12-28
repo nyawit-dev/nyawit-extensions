@@ -1,14 +1,27 @@
 [package]
 name = "component-style-pack"
-version = "0.1.0"
-edition = "2024"
+version = "0.2.0"
+edition = "2021"
 license = "MIT"
 publish = false
+
+# Standalone guest, no Nyawit SDK: bindings are generated from the open
+# WIT contract in wit/nyawit.wit (package nyawit:extensions@0.4.0, world
+# `component-extension`). Build the core module, then encode it as a component:
+#   cargo build --release --target wasm32-unknown-unknown
+#   wasm-tools component new target/wasm32-unknown-unknown/release/component_style_pack.wasm -o component_style_pack.wasm
+# (or any wit-component encoder with the same WIT/world; see README.md)
+[workspace]
 
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-# Saat membangun lokal di samping repo nyawit-api-rust, Anda bisa menimpa
-# dengan: nyawit-extension-api = { path = "../nyawit-api-rust/crates/nyawit-extension-api" }
-nyawit-extension-api = { git = "https://github.com/nyawit-dev/nyawit-api-rust.git", branch = "feature-experimental" }
+wit-bindgen = "0.57"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

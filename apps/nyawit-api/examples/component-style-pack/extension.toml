@@ -1,7 +1,7 @@
 id = "dev.nyawit.component-style-pack"
 name = "Component Style Pack"
-version = "0.1.0"
-api-version = "0.2.0"
+version = "0.2.0"
+api-version = "0.4.0"
 kind = "component"
 description = "Example component extension shipping two components.json style token packs plus a status.badge slot."
 author = "Nyawit Dev"
@@ -13,4 +13,4 @@ components = ["styles/rounded.json", "styles/compact.json"]
 [[views]]
 id = "status.badge"
 title = "Style Pack Badge"
-location = "status.badge"
+location = "sidebar"

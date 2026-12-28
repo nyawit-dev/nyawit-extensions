@@ -5,10 +5,14 @@ Struktur repo minimal: untuk sekarang hanya satu aplikasi,
 apps/nyawit-api/ berisi index.json, standard.md, dan README.md;
 standar inti bersama core-standard.md di akar. Pemeriksa memastikan
 tidak ada folder aplikasi lain, target-apps hanya nyawit-api,
-standar per versi konsisten, latest-stable benar, URL download
-HTTPS, checksum berbentuk SHA-256, dan README lokal yang dirujuk
-ada. Tanda tangan placeholder adalah peringatan, bukan kelulusan:
-katalog contoh ini bukan store live.
+standar per versi konsisten, latest-stable benar dan memakai
+kontrak WIT v0.4.x (satu-satunya yang diterima host sekarang;
+versi lama 0.1.x-0.3.x boleh tetap terdaftar untuk rollback,
+ditampilkan aplikasi sebagai tidak kompatibel), URL download
+HTTPS, checksum berbentuk SHA-256, tanda tangan Ed25519 wajib ada
+di semua versi (host menolak katalog resmi tanpa tanda tangan),
+dan README lokal yang dirujuk ada. Manifest paket saat ini wajib
+api-version 0.4.x.
 """
 import glob
 import hashlib
@@ -21,7 +25,19 @@ try:
 except ImportError:  # Python < 3.11
     tomllib = None
 
-SUPPORTED_API_RE = re.compile(r"^0\.[123]\.\d+$")
+SUPPORTED_API_RE = re.compile(r"^0\.[1234]\.\d+$")
+CURRENT_API_RE = re.compile(r"^0\.4\.\d+$")
+KNOWN_PERMISSIONS = {
+    "collections.read", "collections.write", "network",
+    "variables.read", "ui.panel", "ui.component", "ui.settings",
+    "ui.window", "auth.sign",
+}
+KNOWN_VIEW_LOCATIONS = {
+    "sidebar", "right", "panel", "bottom", "tab", "workspace",
+    "request-tab", "response-tab", "main_tab", "main-tab", "editor",
+    "dialog", "modal", "settings", "settings_page", "settings-page",
+    "window", "external-window",
+}
 KNOWN_KINDS = {
     "theme", "icons", "snippets", "dynamic-variable", "auth", "transform",
     "importer", "exporter", "codegen", "integration", "ui", "protocol",
@@ -44,7 +60,9 @@ def semver_key(v):
     return (nums, 0 if pre else 1, pre)
 
 
-catalogs = sorted(glob.glob(os.path.join(ROOT, "apps", "*", "index.json")))
+catalogs = sorted(glob.glob(os.path.join(ROOT, "apps", "*", "index.json"))
+                  + glob.glob(os.path.join(ROOT, "apps", "*", "dev-store",
+                                           "index.json")))
 check(bool(catalogs), "tidak ada katalog apps/*/index.json")
 app_dirs = sorted(os.path.basename(p) for p in
                   glob.glob(os.path.join(ROOT, "apps", "*"))
@@ -61,9 +79,12 @@ check(not os.path.isdir(os.path.join(ROOT, "standards")),
 by_id = {}
 total_versions = 0
 for path in catalogs:
-    app = os.path.basename(os.path.dirname(path))
+    is_dev_store = os.path.basename(os.path.dirname(path)) == "dev-store"
+    app_dir = (os.path.dirname(os.path.dirname(path)) if is_dev_store
+               else os.path.dirname(path))
+    app = os.path.basename(app_dir)
     for name in ("standard.md", "README.md"):
-        check(os.path.isfile(os.path.join(os.path.dirname(path), name)),
+        check(os.path.isfile(os.path.join(app_dir, name)),
               f"{app}: {name} tidak ada di folder aplikasi")
     data = json.load(open(path))
     check(data["schema-version"] == 1, f"{app}: schema-version bukan 1")
@@ -85,12 +106,13 @@ for path in catalogs:
         check(ext["target-apps"] == ["nyawit-api"],
               f"{tag0}: target-apps harus hanya ['nyawit-api'] "
               f"untuk sekarang, ditemukan: {ext['target-apps']}")
-        if ext["id"] in by_id:
-            check(by_id[ext["id"]] == ext,
-                  f"{tag0}: entri multi-aplikasi tidak identik antar katalog")
-        else:
-            by_id[ext["id"]] = ext
-            total_versions += len(ext["versions"])
+        if not is_dev_store:
+            if ext["id"] in by_id:
+                check(by_id[ext["id"]] == ext,
+                      f"{tag0}: entri multi-aplikasi tidak identik antar katalog")
+            else:
+                by_id[ext["id"]] = ext
+                total_versions += len(ext["versions"])
         readme = ext["readme"]
         if not readme.startswith("https://"):
             check(os.path.isfile(os.path.join(ROOT, readme)),
@@ -105,6 +127,13 @@ for path in catalogs:
                   if v["channel"] == "stable" and not v["yanked"]]
         check(ext["latest-stable"] == (stable[0] if stable else None),
               f"{tag0}: latest-stable salah")
+        latest = next((v for v in versions
+                       if v["version"] == ext["latest-stable"]), None)
+        check(latest is not None
+              and CURRENT_API_RE.match(str(latest.get("api-version", "")))
+              is not None,
+              f"{tag0}: latest-stable wajib api-version 0.4.x "
+              f"(kontrak host sekarang)")
         for v in versions:
             tag = f"{tag0} {v['version']}"
             std_apps = [s["app"] for s in v["standards"]]
@@ -115,7 +144,7 @@ for path in catalogs:
             check(len(v["permissions"]) == len(set(v["permissions"])),
                   f"{tag}: izin duplikat")
             check(SUPPORTED_API_RE.match(str(v.get("api-version", ""))) is not None,
-                  f"{tag}: api-version {v.get('api-version')!r} di luar 0.1.x/0.2.x/0.3.x")
+                  f"{tag}: api-version {v.get('api-version')!r} di luar 0.1.x-0.4.x")
             if v["yanked"]:
                 check(bool(v.get("yanked-reason")),
                       f"{tag}: yanked tanpa alasan")
@@ -128,16 +157,16 @@ for path in catalogs:
                   f"{tag}: size tidak positif")
             sig = dl.get("signature")
             if sig is None:
-                warnings.append(f"{ext['id']} {v['version']}: belum bertanda tangan (mode dev)")
+                errors.append(f"{tag}: belum bertanda tangan; katalog "
+                              f"resmi wajib Ed25519 di semua versi")
             else:
                 check(sig["algorithm"] == "ed25519",
                       f"{tag}: algoritma tanda tangan")
                 check(sig.get("key-id") not in revoked_keys_set,
                       f"{tag}: ditandatangani oleh key yang dicabut: {sig.get('key-id')}")
-                if "PLACEHOLDER" in sig["value"] and app == ext["target-apps"][0]:
-                    warnings.append(f"{ext['id']} {v['version']}: "
-                                    "tanda tangan placeholder (tidak valid)")
-            local_ext_dir = os.path.join(os.path.dirname(path), "extensions", ext["id"])
+                check("PLACEHOLDER" not in sig["value"],
+                      f"{tag}: tanda tangan placeholder (tidak valid)")
+            local_ext_dir = os.path.join(app_dir, "extensions", ext["id"])
             local_pkg = os.path.join(local_ext_dir, f"{ext['id']}-{v['version']}.nyawit-ext")
             if os.path.isfile(local_pkg):
                 with open(local_pkg, "rb") as f:
@@ -148,15 +177,29 @@ for path in catalogs:
                 check(len(raw) == dl["size"],
                       f"{tag}: size arsip lokal ({len(raw)}) != index.json ({dl['size']})")
 
-    if tomllib is not None:
-        ext_root = os.path.join(os.path.dirname(path), "extensions")
+    if tomllib is not None and not is_dev_store:
+        ext_root = os.path.join(app_dir, "extensions")
         for manifest_path in sorted(glob.glob(os.path.join(ext_root, "*", "extension.toml"))):
             rel = os.path.relpath(manifest_path, ROOT)
             with open(manifest_path, "rb") as f:
                 m = tomllib.load(f)
             api_ver = str(m.get("api-version", m.get("api_version", "")))
-            check(SUPPORTED_API_RE.match(api_ver) is not None,
-                  f"{rel}: api-version {api_ver!r} di luar 0.1.x/0.2.x/0.3.x")
+            check(CURRENT_API_RE.match(api_ver) is not None,
+                  f"{rel}: api-version {api_ver!r} wajib 0.4.x "
+                  f"(kontrak host sekarang)")
+            check(m.get("id") == os.path.basename(os.path.dirname(manifest_path)),
+                  f"{rel}: id manifest != nama folder")
+            check(m.get("kind") in KNOWN_KINDS,
+                  f"{rel}: kind tidak dikenal: {m.get('kind')!r}")
+            perms = m.get("permissions", [])
+            check(isinstance(perms, list)
+                  and all(x in KNOWN_PERMISSIONS for x in perms),
+                  f"{rel}: permissions tidak dikenal: {perms}")
+            entry = m.get("entry")
+            if entry is not None:
+                check(os.path.isfile(os.path.join(
+                    os.path.dirname(manifest_path), entry)),
+                    f"{rel}: entry {entry!r} tidak ada")
             caps = m.get("capabilities", [])
             check(isinstance(caps, list) and all(c in KNOWN_KINDS for c in caps),
                   f"{rel}: capabilities tidak dikenal: {caps}")
@@ -176,7 +219,21 @@ for path in catalogs:
             vids = [vw.get("id", "") for vw in views]
             check(all(bool(vw.get("id")) and bool(vw.get("title")) for vw in views),
                   f"{rel}: views wajib id & title")
+            check(all(vw.get("location", "sidebar") in KNOWN_VIEW_LOCATIONS
+                      for vw in views),
+                  f"{rel}: views location tidak dikenal: "
+                  f"{[vw.get('location') for vw in views]}")
             check(len(vids) == len(set(vids)), f"{rel}: view id duplikat")
+
+if tomllib is not None:
+    for manifest_path in sorted(glob.glob(os.path.join(
+            ROOT, "apps", "*", "examples", "*", "extension.toml"))):
+        rel = os.path.relpath(manifest_path, ROOT)
+        with open(manifest_path, "rb") as f:
+            m = tomllib.load(f)
+        api_ver = str(m.get("api-version", m.get("api_version", "")))
+        check(CURRENT_API_RE.match(api_ver) is not None,
+              f"{rel}: contoh wajib api-version 0.4.x, ditemukan {api_ver!r}")
 
 for w in warnings:
     print(f"PERINGATAN: {w}")
@@ -185,5 +242,6 @@ if errors:
         print(f"GAGAL: {e}")
     sys.exit(1)
 print(f"LULUS: {len(by_id)} ekstensi, {total_versions} versi, "
-      f"{len(catalogs)} katalog aplikasi; "
-      f"{len(warnings)} peringatan tanda tangan placeholder.")
+      f"{len(catalogs)} katalog (resmi + dev-store); "
+      f"latest-stable semua api-version 0.4.x, semua versi "
+      f"bertanda tangan.")

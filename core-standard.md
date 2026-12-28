@@ -7,9 +7,11 @@ memuat Nyawit API. Dokumen normatifnya
 - Ekstensi berkode adalah WASM di sandbox; ekstensi data (tema, ikon,
   snippet) tanpa kode. Bukan native library, bukan proses bebas.
 - Manifest menyatakan `id` (`publisher.nama`), `version` SemVer,
-  `api-version`, `kind`, `target-apps`, standar + versi standar per
-  aplikasi, `license` SPDX + file `LICENSE`, dan semua `permissions`
-  yang dipakai — tidak lebih.
+  `api-version` (kontrak host sekarang `0.4.0`), `kind`, `license`
+  SPDX + file `LICENSE`, dan semua `permissions` yang dipakai —
+  tidak lebih. `target-apps` serta standar + versi standar
+  dinyatakan di entri katalog, bukan di manifest (host menolak
+  field manifest yang tidak dikenal).
 - Izin ditampilkan dan disetujui user sebelum install selesai; izin
   baru pada update wajib persetujuan ulang. Izin tidak naik diam-diam.
 - Secret tidak pernah masuk memori ekstensi dalam bentuk apa pun;

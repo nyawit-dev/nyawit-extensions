@@ -3,13 +3,18 @@
 Repo ini **registry** ekstensi Nyawit. Untuk sekarang hanya ada satu
 aplikasi: **Nyawit API** (`apps/nyawit-api/` berisi katalog dan
 standarnya). Aplikasi lain ditambah nanti sebagai folder sendiri bila
-sudah waktunya. Kode dan paket tiap ekstensi tetap di repo pembuatnya;
-repo ini tidak menyimpan paket, gambar, atau salinan katalog.
+sudah waktunya. Ekstensi resmi Nyawit Dev tinggal di repo ini juga
+(`apps/nyawit-api/extensions/<id>/` beserta paket `.nyawit-ext`-nya);
+ekstensi pihak ketiga tetap di repo pembuatnya, katalog hanya
+merujuk arsipnya.
 
-Status: **contoh format, bukan store live.** URL `example.invalid`,
-tanda tangan, dan checksum di katalog adalah placeholder — ekstensi
-contoh di sini tidak bisa dipasang dan tidak boleh dipercaya untuk
-instalasi sungguhan.
+Status: **store resmi live.** Katalog di `apps/nyawit-api/index.json`
+adalah katalog yang diunduh aplikasi; semua versi bertanda tangan
+Ed25519 `nyawit-dev-2026` dan checksum SHA-256-nya cocok dengan
+arsip di repo ini. Kontrak host sekarang **WIT v0.4.0 saja**
+(`api-version = "0.4.0"`); versi paket lama 0.1.0 tetap terdaftar
+untuk rollback di host lama dan ditandai tidak kompatibel di host
+sekarang.
 
 ## Struktur
 
@@ -17,7 +22,7 @@ instalasi sungguhan.
 apps/
   nyawit-api/     # satu-satunya aplikasi untuk sekarang
     index.json    # katalog Nyawit API
-    standard.md   # standar resmi Nyawit API 0.1
+    standard.md   # standar resmi Nyawit API 0.4
     README.md     # penjelasan sekat ini
 core-standard.md  # standar inti bersama
 README.md         # berkas ini
@@ -39,7 +44,7 @@ repo registry dan ekstensi lain tidak ikut tertarik.
 
 | Aplikasi | Katalog | Standar | Status |
 | --- | --- | --- | --- |
-| `nyawit-api` | `apps/nyawit-api/index.json` | `nyawit-api` 0.1 | Resmi: `apps/nyawit-api/standard.md` |
+| `nyawit-api` | `apps/nyawit-api/index.json` | `nyawit-api` 0.4 | Resmi: `apps/nyawit-api/standard.md` |
 
 Standar dibuat per aplikasi di atas inti bersama
 (`core-standard.md`): manifest, izin, sandbox WASM, secret tidak
@@ -71,10 +76,9 @@ memuat:
   `signature` Ed25519 (`key-id`, nilai, payload yang ditandatangani:
   store-id + extension-id + version + sha256 + target-apps).
 
-Contoh yang sengaja ditunjukkan: versi beta
-(`nyawit.example-auth 0.3.0-beta.1`, tidak jadi default), versi yanked
-(`contoh.faker-indonesia 1.0.0`, tidak bisa dipasang baru), dan
-publisher belum terverifikasi (`contoh.*`).
+Katalog nyata saat ini memuat 8 ekstensi resmi Nyawit Dev, semua
+`latest-stable` 0.2.0 (`api-version 0.4.0`) plus versi 0.1.0 lama
+untuk rollback host lama.
 
 ## Add Store
 
@@ -123,8 +127,10 @@ ekstensi pihak ketiga sekaligus.
 python3 validate.py
 ```
 
-Memastikan hanya `apps/nyawit-api/` yang ada dan katalognya valid:
-`target-apps` hanya `nyawit-api`, standar per versi konsisten,
-`latest-stable` benar, URL download HTTPS, checksum berbentuk SHA-256,
-dan README yang dirujuk ada. Tanda tangan placeholder dilaporkan
-sebagai peringatan, bukan kelulusan.
+Memastikan hanya `apps/nyawit-api/` yang ada dan katalognya valid
+(katalog resmi dan `dev-store/`): `target-apps` hanya `nyawit-api`,
+standar per versi konsisten, `latest-stable` benar dan wajib
+`api-version 0.4.x`, URL download HTTPS, checksum berbentuk SHA-256
+dan cocok dengan arsip lokal, tanda tangan Ed25519 wajib ada di
+semua versi, manifest paket saat ini wajib `api-version 0.4.x`, dan
+README yang dirujuk ada.
