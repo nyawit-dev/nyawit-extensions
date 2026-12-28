@@ -1,9 +1,10 @@
 id = "dev.nyawit.icons-dasar"
 name = "Ikon Dasar"
-version = "0.2.0"
+version = "0.3.0"
 api-version = "0.4.0"
 kind = "icons"
-description = "Paket ikon dasar bawaan Nyawit (path SVG 24x24)."
+description = "Paket ikon bawaan Nyawit dengan 4 varian gaya dalam satu ekstensi: Dasar, Bulat, Tegas, dan Daun (path SVG 24x24)."
 author = "Nyawit Dev"
 license = "GPL-3.0-or-later"
 permissions = []
+icon-themes = ["icons/dasar.json", "icons/bulat.json", "icons/tegas.json", "icons/daun.json"]

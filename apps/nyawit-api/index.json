@@ -2,7 +2,7 @@
   "schema-version": 1,
   "store-id": "nyawit.official-store",
   "app": "nyawit-api",
-  "generated-at": "2026-12-28T08:30:00Z",
+  "generated-at": "2026-12-28T09:37:53Z",
   "extension-count": 8,
   "extensions": [
     {
@@ -182,7 +182,7 @@
       "target-apps": [
         "nyawit-api"
       ],
-      "description": "Paket ikon dasar bawaan Nyawit (path SVG 24x24).",
+      "description": "Paket ikon bawaan Nyawit dengan 4 varian gaya dalam satu ekstensi: Dasar, Bulat, Tegas, dan Daun (path SVG 24x24).",
       "publisher": {
         "id": "nyawit",
         "name": "Nyawit Dev",
@@ -194,8 +194,39 @@
       "readme": "apps/nyawit-api/extensions/dev.nyawit.icons-dasar/README.md",
       "preview": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.icons-dasar/preview.svg",
       "installs": 0,
-      "latest-stable": "0.2.0",
+      "latest-stable": "0.3.0",
       "versions": [
+        {
+          "version": "0.3.0",
+          "channel": "stable",
+          "yanked": false,
+          "released-at": "2026-12-28",
+          "api-version": "0.4.0",
+          "standards": [
+            {
+              "app": "nyawit-api",
+              "standard": "nyawit-api",
+              "standard-version": "0.4"
+            }
+          ],
+          "min-app-versions": {
+            "nyawit-api": "0.12.0"
+          },
+          "permissions": [],
+          "capabilities": [],
+          "changelog": "4 varian gaya dalam satu ekstensi (Dasar, Bulat, Tegas, Daun) lewat icon-themes, dipilih di Settings Appearance; tiap varian 12 ikon bernama sama.",
+          "download": {
+            "url": "https://raw.githubusercontent.com/nyawit-dev/nyawit-extensions/main/apps/nyawit-api/extensions/dev.nyawit.icons-dasar/dev.nyawit.icons-dasar-0.3.0.nyawit-ext",
+            "sha256": "ea91037ef22df3bd070f993920f077fda2383e5ccb329b699a1cc61ec6fa6491",
+            "size": 3461,
+            "signature": {
+              "algorithm": "ed25519",
+              "key-id": "nyawit-dev-2026",
+              "value": "LzVIItwFtD4Zo/YukI5BzaWOgKuOsiiF6g2un9sNfCxTFoAoB2gjXTKVfYouBtGY9Z/yuw2ot2wNC6I6IaQFCg==",
+              "signed-payload": "store-id + extension-id + version + sha256 + target-apps"
+            }
+          }
+        },
         {
           "version": "0.2.0",
           "channel": "stable",

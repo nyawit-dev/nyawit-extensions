@@ -45,7 +45,7 @@ SHA-256 dan tanda tangannya ada di katalog:
 
 - `dev.nyawit.theme-hutan` — tema gelap hutan (data, bawaan)
 - `dev.nyawit.theme-siang` — tema terang (data, bawaan)
-- `dev.nyawit.icons-dasar` — paket ikon dasar (data, bawaan)
+- `dev.nyawit.icons-dasar` — paket ikon dasar 4 varian gaya: Dasar, Bulat, Tegas, Daun (data, bawaan)
 - `dev.nyawit.snippets-dasar` — paket snippet dasar (data, bawaan)
 - `nyawit.example-auth` — auth komponen v0.4, izin `auth.sign` +
   `variables.read` (bawaan)
